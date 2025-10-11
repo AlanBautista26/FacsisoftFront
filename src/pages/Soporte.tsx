@@ -1,22 +1,18 @@
-"use client"
+"use client";
 
-// ========================================
-// 📦 1. IMPORTS
-// ========================================
-
-// 1.1. React Hooks
-import { useEffect, useState } from "react"
-
-// 1.2. Navegación
-import { useNavigate } from "react-router-dom"
-
-// 1.3. Componentes de UI (shadcn/ui)
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-
-// 1.4. Librería de Gráficos (recharts)
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, LineChart, Line } from "recharts"
-
-// 1.5. Íconos (lucide-react)
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  LineChart,
+  Line,
+} from "recharts";
 import {
   AlertTriangle,
   FileX,
@@ -25,124 +21,184 @@ import {
   BarChart3,
   Phone,
   ArrowRightIcon,
-} from "lucide-react"
+} from "lucide-react";
 
 // ========================================
-// 🎯 2. DATOS SIMULADOS (TEMPORALES)
+// 🎯 DATOS SIMULADOS
 // ========================================
-
 const rejectionIndicators = [
   { name: "Facturas", value: 45 },
   { name: "Notas Crédito", value: 38 },
   { name: "Notas Débito", value: 32 },
   { name: "Boletas", value: 28 },
   { name: "Resúmenes", value: 22 },
-]
+];
 
 const weeklyRejections = [
   { name: "Semana 1", value: 24 },
   { name: "Semana 2", value: 32 },
   { name: "Semana 3", value: 28 },
   { name: "Semana 4", value: 35 },
-]
+];
 
 const certificateClients = [
-  { client: "Empresa ABC S.A.C", expiration: "2025-03-10", daysLeft: 150, status: "normal" },
-  { client: "Comercial Andina S.R.L.", expiration: "2026-01-20", daysLeft: 470, status: "normal" },
-  { client: "Comercial Latin C.M.L.", expiration: "2026-02-10", daysLeft: 170, status: "normal" },
-  { client: "TechStart Ltd.", expiration: "2025-01-06", daysLeft: 88, status: "warning" },
-  { client: "Soluciones Integrales Perú", expiration: "2024-12-15", daysLeft: 65, status: "warning" },
-  { client: "Global Corporation SAC", expiration: "2024-11-10", daysLeft: 30, status: "critical" },
-  { client: "Software Rápido S.A.", expiration: "2024-10-25", daysLeft: 15, status: "critical" },
-]
+  {
+    client: "Empresa ABC S.A.C",
+    expiration: "2025-03-10",
+    daysLeft: 150,
+    status: "normal",
+  },
+  {
+    client: "Comercial Andina S.R.L.",
+    expiration: "2026-01-20",
+    daysLeft: 470,
+    status: "normal",
+  },
+  {
+    client: "Comercial Latin C.M.L.",
+    expiration: "2026-02-10",
+    daysLeft: 170,
+    status: "normal",
+  },
+  {
+    client: "TechStart Ltd.",
+    expiration: "2025-01-06",
+    daysLeft: 88,
+    status: "warning",
+  },
+  {
+    client: "Soluciones Integrales Perú",
+    expiration: "2024-12-15",
+    daysLeft: 65,
+    status: "warning",
+  },
+  {
+    client: "Global Corporation SAC",
+    expiration: "2024-11-10",
+    daysLeft: 30,
+    status: "critical",
+  },
+  {
+    client: "Software Rápido S.A.",
+    expiration: "2024-10-25",
+    daysLeft: 15,
+    status: "critical",
+  },
+];
 
 // ========================================
-// 🧱 3. SUBCOMPONENTES
+// 🟢 COMPONENTE PRINCIPAL: SOPORTE
 // ========================================
-
-/**
- * Tarjeta de Indicador Clave (KPI)
- */
-function KpiCard({ title, value, icon, color, onClick }: any) {
-  return (
-    <Card
-      onClick={onClick}
-      className="shadow-lg border border-gray-200 hover:shadow-xl cursor-pointer transition-all duration-300 hover:border-[#004785]"
-    >
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-gray-600">{title}</CardTitle>
-        {icon}
-      </CardHeader>
-      <CardContent>
-        <div className="text-3xl font-bold" style={{ color }}>
-          {value}
-        </div>
-        <p className="text-xs text-gray-500 mt-1">Actualizado recientemente</p>
-      </CardContent>
-    </Card>
-  )
-}
-
-// ========================================
-// 📘 4. COMPONENTE PRINCIPAL: SOPORTE
-// ========================================
-
 export default function Soporte() {
   const [kpi, setKpi] = useState({
     facturas: 25,
     notas: 8,
     resumenes: 12,
     certificados: 3,
-  })
+  });
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   useEffect(() => {
-    console.log("Cargando datos del dashboard de soporte...")
-  }, [])
+    console.log("Cargando datos del dashboard de soporte...");
+  }, []);
 
   return (
     <div className="p-6">
-      {/* 4.1. Encabezado */}
+      {/* Encabezado */}
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard de Soporte</h1>
+        <h1 className="text-3xl font-bold text-gray-900">
+          Dashboard de Soporte
+        </h1>
       </div>
 
-      {/* 4.2. KPIs Superiores */}
+      {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <KpiCard
-          title="Facturas Rechazadas"
-          value={kpi.facturas}
-          icon={<FileX className="text-[#004785]" />}
-          color="#004785"
+        {/* Facturas Rechazadas */}
+        <Card
           onClick={() => navigate("/soporte/facturas")}
-        />
-        <KpiCard
-          title="Notas Rechazadas"
-          value={kpi.notas}
-          icon={<FileWarning className="text-[#004785]" />}
-          color="#9FC10B"
+          className="shadow-lg border border-gray-200 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-[#004785]"
+        >
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600">
+              Facturas Rechazadas
+            </CardTitle>
+            <FileX className="text-[#004785]" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-[#004785]">
+              {kpi.facturas}
+            </div>
+            <p className="text-xs text-gray-500 mt-1">
+              Actualizado recientemente
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Notas Rechazadas */}
+        <Card
           onClick={() => navigate("/soporte/notas")}
-        />
-        <KpiCard
-          title="Resúmenes Pendientes"
-          value={kpi.resumenes}
-          icon={<Clock className="text-[#004785]" />}
-          color="#004785"
+          className="shadow-lg border border-gray-200 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-[#9FC10B]"
+        >
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600">
+              Notas Rechazadas
+            </CardTitle>
+            <FileWarning className="text-[#9FC10B]" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-[#9FC10B]">{kpi.notas}</div>
+            <p className="text-xs text-gray-500 mt-1">
+              Actualizado recientemente
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Resúmenes Pendientes */}
+        <Card
           onClick={() => navigate("/soporte/resumenes")}
-        />
-        <KpiCard
-          title="Certificados por Vencer"
-          value={kpi.certificados}
-          icon={<AlertTriangle className="text-[#004785]" />}
-          color="#9FC10B"
+          className="shadow-lg border border-gray-200 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-[#3B82F6]"
+        >
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600">
+              Resúmenes Pendientes
+            </CardTitle>
+            <Clock className="text-[#3B82F6]" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-[#3B82F6]">
+              {kpi.resumenes}
+            </div>
+            <p className="text-xs text-gray-500 mt-1">
+              Actualizado recientemente
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Certificados por Vencer */}
+        <Card
           onClick={() => navigate("/soporte/certificados")}
-        />
+          className="shadow-lg border border-gray-200 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-[#F97316]"
+        >
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium text-gray-600">
+              Certificados por Vencer
+            </CardTitle>
+            <AlertTriangle className="text-[#F97316]" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-[#F97316]">
+              {kpi.certificados}
+            </div>
+            <p className="text-xs text-gray-500 mt-1">
+              Actualizado recientemente
+            </p>
+          </CardContent>
+        </Card>
       </div>
 
-      {/* 4.3. Gráficos Principales */}
+      {/* Gráficos */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
-        {/* Gráfico 1: Documentos Rechazados */}
         <Card className="shadow-lg border border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg font-semibold text-gray-800">
@@ -170,7 +226,6 @@ export default function Soporte() {
           </CardContent>
         </Card>
 
-        {/* Gráfico 2: Tendencia Semanal */}
         <Card className="shadow-lg border border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg font-semibold text-gray-800">
@@ -196,7 +251,8 @@ export default function Soporte() {
                     dataKey="value"
                     stroke="#9FC10B"
                     strokeWidth={3}
-                    dot={{ r: 5 }}
+                    dot={{ r: 5, fill: "#9FC10B" }}
+                    activeDot={{ r: 7, fill: "#9FC10B" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -205,9 +261,9 @@ export default function Soporte() {
         </Card>
       </div>
 
-      {/* 4.4. Tablas y Alertas */}
+      {/* Tablas y alertas */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Tabla: Certificados por vencer */}
+        {/* Tabla: Certificados */}
         <Card className="shadow-lg border border-gray-200">
           <CardHeader>
             <CardTitle className="text-lg font-semibold text-gray-800 flex items-center gap-2">
@@ -221,19 +277,29 @@ export default function Soporte() {
                 <thead className="bg-gray-100 text-gray-700">
                   <tr>
                     <th className="px-4 py-3 font-medium">Cliente</th>
-                    <th className="px-4 py-3 font-medium">Fecha de Vencimiento</th>
+                    <th className="px-4 py-3 font-medium">
+                      Fecha de Vencimiento
+                    </th>
                     <th className="px-4 py-3 font-medium">Días Restantes</th>
-                    <th className="px-4 py-3 font-medium text-center">Acciones</th>
+                    <th className="px-4 py-3 font-medium text-center">
+                      Acciones
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {certificateClients.map((c, i) => (
-                    <tr key={i} className="border-t hover:bg-gray-50 transition">
+                    <tr
+                      key={i}
+                      className="border-t hover:bg-gray-50 transition"
+                    >
                       <td className="px-4 py-3">{c.client}</td>
                       <td className="px-4 py-3">{c.expiration}</td>
                       <td className="px-4 py-3">{c.daysLeft} días</td>
                       <td className="px-4 py-3 text-center">
-                        <button className="flex items-center gap-1 text-[#004785] font-medium hover:underline">
+                        <button
+                          onClick={() => navigate("/soporte/certificados")}
+                          className="flex items-center gap-1 text-[#004785] font-medium hover:underline"
+                        >
                           <Phone size={14} /> Contactar
                         </button>
                       </td>
@@ -255,19 +321,22 @@ export default function Soporte() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {/* Facturas con errores críticos */}
+              {/* Facturas críticas */}
               <div className="p-4 border rounded-lg hover:bg-gray-50 transition">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <FileX className="text-red-600 w-5 h-5" />
-                    <h3 className="font-semibold text-gray-800">Facturas con errores críticos</h3>
+                    <h3 className="font-semibold text-gray-800">
+                      Facturas con errores críticos
+                    </h3>
                   </div>
                   <span className="text-sm font-medium text-red-700 bg-red-100 px-2 py-1 rounded-full">
                     15 documentos
                   </span>
                 </div>
                 <p className="text-sm text-gray-600 mb-3">
-                  Se han detectado <strong>15 documentos</strong> que requieren revisión inmediata.
+                  Se han detectado <strong>15 documentos</strong> que requieren
+                  revisión inmediata.
                 </p>
                 <button
                   onClick={() => navigate("/soporte/facturas")}
@@ -283,14 +352,17 @@ export default function Soporte() {
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <Clock className="text-yellow-600 w-5 h-5" />
-                    <h3 className="font-semibold text-gray-800">Certificados próximos a vencer</h3>
+                    <h3 className="font-semibold text-gray-800">
+                      Certificados próximos a vencer
+                    </h3>
                   </div>
                   <span className="text-sm font-medium text-yellow-700 bg-yellow-100 px-2 py-1 rounded-full">
                     1 certificado
                   </span>
                 </div>
                 <p className="text-sm text-gray-600 mb-3">
-                  El certificado de <strong>Empresa ABC S.A.</strong> expira en <strong>5 días</strong>.
+                  El certificado de <strong>Empresa ABC S.A.</strong> expira en{" "}
+                  <strong>5 días</strong>.
                 </p>
                 <button
                   onClick={() => navigate("/soporte/certificados")}
@@ -306,14 +378,17 @@ export default function Soporte() {
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <BarChart3 className="text-green-600 w-5 h-5" />
-                    <h3 className="font-semibold text-gray-800">Estado general del sistema</h3>
+                    <h3 className="font-semibold text-gray-800">
+                      Estado general del sistema
+                    </h3>
                   </div>
                   <span className="text-sm font-medium text-green-700 bg-green-100 px-2 py-1 rounded-full">
                     Estable
                   </span>
                 </div>
                 <p className="text-sm text-gray-600">
-                  Todos los módulos operan correctamente. No se detectaron incidencias en las últimas 24 h.
+                  Todos los módulos operan correctamente. No se detectaron
+                  incidencias en las últimas 24 h.
                 </p>
               </div>
             </div>
@@ -321,5 +396,5 @@ export default function Soporte() {
         </Card>
       </div>
     </div>
-  )
+  );
 }
