@@ -17,7 +17,10 @@ import {
   Menu,
   LogOut,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  LayoutDashboard,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -27,9 +30,10 @@ interface SidebarProps {
 
 interface NavItem {
   title: string;
-  href: string;
+  href?: string;
   icon: React.ComponentType<{ className?: string }>;
   badge?: string;
+  children?: NavItem[];
 }
 
 const navigation: NavItem[] = [
@@ -43,12 +47,27 @@ const navigation: NavItem[] = [
     href: '/users',
     icon: Users,
   },
-  {
-    title: 'Mantenimiento Planes',
-    href: '/plans-management',
-    icon: ClipboardList,
-  }
-//   ,
+{
+  title: 'Dashboard',
+  icon: LayoutDashboard,
+  children: [
+    {
+      title: 'Gerencia',
+      href: '/gerencia',
+      icon: BarChart3,
+    },
+    {
+      title: 'Soporte',
+      href: '/soporte',
+      icon: FileText,
+    },
+  ],
+},
+{
+  title: 'Mantenimiento Planes',
+  href: '/plans-management',
+  icon: ClipboardList,
+},
 //   {
 //     title: 'Productos',
 //     href: '/products',
@@ -84,11 +103,19 @@ const navigation: NavItem[] = [
 
 export function Sidebar({ className }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
+  const [openMenus, setOpenMenus] = useState<{ [key: string]: boolean }>({});
   const location = useLocation();
   const { logout, user } = useAuth();
 
   const handleLogout = () => {
     logout();
+  };
+
+  const toggleMenu = (title: string) => {
+    setOpenMenus((prev) => ({
+      ...prev,
+      [title]: !prev[title],
+    }));
   };
 
   const SidebarContent = () => (
@@ -105,7 +132,7 @@ export function Sidebar({ className }: SidebarProps) {
               />
             </div>
             <div>
-            <h2 className="text-lg font-bold text-primary">ACTEC ADMIN</h2>
+              <h2 className="text-lg font-bold text-primary">ACTEC ADMIN</h2>
               <p className="text-xs text-muted-foreground">Admin Panel</p>
             </div>
           </div>
@@ -135,7 +162,9 @@ export function Sidebar({ className }: SidebarProps) {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium truncate">{user.name}</p>
-              <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+              <p className="text-xs text-muted-foreground truncate">
+                {user.email}
+              </p>
             </div>
           </div>
         </div>
@@ -146,8 +175,59 @@ export function Sidebar({ className }: SidebarProps) {
         <nav className="space-y-2">
           {navigation.map((item) => {
             const isActive = location.pathname === item.href;
+
+            if (item.children) {
+              const isOpen = openMenus[item.title];
+              return (
+                <div key={item.title}>
+                  <Button
+                    variant="ghost"
+                    className={cn(
+                      'w-full justify-start h-10',
+                      collapsed && 'px-2'
+                    )}
+                    onClick={() => toggleMenu(item.title)}
+                  >
+                    <item.icon className={cn('h-4 w-4', !collapsed && 'mr-3')} />
+                    {!collapsed && (
+                      <>
+                        <span className="flex-1 text-left">{item.title}</span>
+                        {isOpen ? (
+                          <ChevronUp className="h-4 w-4" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4" />
+                        )}
+                      </>
+                    )}
+                  </Button>
+
+                  {isOpen && !collapsed && (
+                    <div className="ml-6 mt-2 space-y-1">
+                      {item.children.map((child) => {
+                        const childActive = location.pathname === child.href;
+                        return (
+                          <Link key={child.href} to={child.href || '#'}>
+                            <Button
+                              variant={childActive ? 'secondary' : 'ghost'}
+                              className={cn(
+                                'w-full justify-start h-9 text-sm',
+                                childActive && 'bg-secondary font-medium'
+                              )}
+                            >
+                              <child.icon className="h-4 w-4 mr-2" />
+                              {child.title}
+                            </Button>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             return (
-              <Link key={item.href} to={item.href}>
+              <Link key={item.href} to={item.href || '#'}>
                 <Button
                   variant={isActive ? 'secondary' : 'ghost'}
                   className={cn(

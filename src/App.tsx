@@ -12,6 +12,20 @@ import NotFound from "./pages/NotFound";
 import PlansManagement from "./pages/plans-management";
 
 
+import Gerencia from "./pages/Gerencia";
+import Soporte from "./pages/Soporte";
+
+// 🔹 Subpáginas del dashboard de soporte
+import Facturas from "./pages/soporte/Facturas";
+import Notas from "./pages/soporte/Notas";
+import Resumenes from "./pages/soporte/Resumenes";
+import Certificados from "./pages/soporte/Certificados"
+
+
+// Subpáginas del dashboard de gerencia
+import Usuarios from "./pages/gerencia/Documentos";
+import Facturacion from "./pages/gerencia/Facturacion";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -124,6 +138,7 @@ const App = () => (
                 </AppLayout>
               </ProtectedRoute>
             } />
+<<<<<<< HEAD
             <Route path="/plans-management" element={
               <ProtectedRoute>
                 <AppLayout>
@@ -132,6 +147,70 @@ const App = () => (
               </ProtectedRoute>
             } />
 
+=======
+            <Route path="/gerencia" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <Gerencia />
+                </AppLayout>
+              </ProtectedRoute>
+            }/>
+            <Route path="/soporte" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <Soporte />
+                </AppLayout>
+              </ProtectedRoute>
+            }/>
+            {/* Rutas hijas para las subpáginas de Soporte */}
+            <Route path="/soporte/facturas" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <Facturas />
+                </AppLayout>
+              </ProtectedRoute>
+            }/>
+            <Route path="/soporte/notas" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <Notas />
+                </AppLayout>
+              </ProtectedRoute>
+            }/>
+            <Route path="/soporte/resumenes" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <Resumenes />
+                </AppLayout>
+              </ProtectedRoute>
+            }/>
+            <Route path="/soporte/certificados" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <Certificados />
+                </AppLayout>
+              </ProtectedRoute>
+            }/>
+
+            {/* Rutas hijas para las subpáginas de Gerencia */}
+            <Route path="/gerencia/documentos" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <Usuarios />
+                </AppLayout>
+              </ProtectedRoute>
+            }/>
+            
+            <Route path="/gerencia/facturacion" element={
+              <ProtectedRoute>
+                <AppLayout> 
+                  <Facturacion />
+                </AppLayout>
+              </ProtectedRoute>
+            }/> 
+
+            
+>>>>>>> 12d9bc4fab230b9ffa7ea04857c60e3170d2d96e
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -142,3 +221,4 @@ const App = () => (
 );
 
 export default App;
+
