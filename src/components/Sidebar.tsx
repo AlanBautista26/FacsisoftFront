@@ -13,6 +13,7 @@ import {
   Package,
   ShoppingCart,
   CreditCard,
+  ClipboardList,
   Menu,
   LogOut,
   ChevronLeft,
@@ -41,6 +42,11 @@ const navigation: NavItem[] = [
     title: 'Usuarios',
     href: '/users',
     icon: Users,
+  },
+  {
+    title: 'Mantenimiento Planes',
+    href: '/plans-management',
+    icon: ClipboardList,
   }
 //   ,
 //   {

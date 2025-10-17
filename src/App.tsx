@@ -9,6 +9,8 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/systems";
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
+import PlansManagement from "./pages/plans-management";
+
 
 const queryClient = new QueryClient();
 
@@ -122,7 +124,14 @@ const App = () => (
                 </AppLayout>
               </ProtectedRoute>
             } />
-            
+            <Route path="/plans-management" element={
+              <ProtectedRoute>
+                <AppLayout>
+                  <PlansManagement />
+                </AppLayout>
+              </ProtectedRoute>
+            } />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
